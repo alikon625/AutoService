@@ -1,0 +1,751 @@
+/* Global Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+  text-align: center;
+}
+
+body {
+  background: #121212;
+  color: #fff;
+  scroll-behavior: smooth;
+}
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  background: #1c1c1c;
+  padding: 15px 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.7);
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.navbar ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 700;
+  font-family: 'Roboto Slab', serif;
+  transition: color 0.3s;
+}
+
+.navbar ul li a:hover {
+  color: #00d1ff;
+}
+
+/* Hero Section */
+#hero {
+  height: 100vh;
+  background: url('images/hero.jpg') center/cover no-repeat;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-family: 'Roboto Slab', serif;
+  margin-bottom: 20px;
+  animation: fadeInDown 1s ease-in-out;
+}
+
+.btn {
+  background: #00d1ff;
+  color: #121212;
+  padding: 20px 40px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #00d1ff;
+}
+
+/* Section Titles */
+.section-title {
+  font-size: 3rem;
+  margin-bottom: 40px;
+  font-family: 'Roboto Slab', serif;
+  animation: fadeInUp 1s ease-in-out;
+}
+
+/* Advantages */
+#advantages {
+  padding: 60px 20px;
+}
+
+.advantages-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.adv-card {
+  background: #1c1c1c;
+  padding: 30px;
+  border-radius: 15px;
+  width: 220px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.adv-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 20px #00d1ff;
+}
+
+.adv-card img {
+  width: 60px;
+  margin-bottom: 15px;
+}
+
+/* Services */
+#services {
+  padding: 60px 20px;
+}
+
+.services-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.service-card {
+  background: #1c1c1c;
+  border-radius: 15px;
+  width: 280px;
+  height: 480px; /* Барлық карточкалар бірдей биіктікте */
+  padding: 20px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.service-card:hover {
+  transform: translateY(-15px) scale(1.03);
+  box-shadow: 0 0 25px #00d1ff;
+}
+
+.service-card img {
+  width: 100%;
+  height: 180px; /* Барлық карточкаларда сурет бірдей биіктікте */
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.service-card h3 {
+  margin-bottom: 10px;
+  font-family: 'Roboto Slab', serif;
+  font-size: 1.5rem;
+}
+
+.service-card p {
+  font-size: 0.95rem;
+}
+
+.service-card .price {
+  font-weight: 700;
+  color: #00d1ff;
+  margin-bottom: 15px;
+}
+
+.btn-book {
+  background: #00d1ff;
+  color: #121212;
+  font-size: 1.3rem;
+  font-weight: 700;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-book:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #00d1ff;
+}
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0,0,0,0.85);
+}
+
+.modal-content {
+  background: #1c1c1c;
+  margin: 10% auto;
+  padding: 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 500px;
+  color: #fff;
+}
+
+.close {
+  float: right;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Form */
+#bookingForm input, #bookingForm button {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #121212;
+  color: #fff;
+}
+
+#bookingForm button {
+  background: #00d1ff;
+  color: #121212;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#bookingForm button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #00d1ff;
+}
+
+/* Team */
+#team {
+  padding: 60px 20px;
+  background: #141414;
+}
+
+.team-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.team-member img {
+  width: 200px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+/* Testimonials */
+#testimonials {
+  padding: 60px 20px;
+}
+
+.testimonial-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.testimonial {
+  background: #1c1c1c;
+  padding: 20px;
+  border-radius: 15px;
+  width: 300px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Contact */
+#contact {
+  padding: 60px 20px;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+  from {opacity:0; transform:translateY(-30px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeInUp {
+  from {opacity:0; transform:translateY(30px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar ul {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .services-container, .advantages-container, .team-container, .testimonial-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+.before-after {
+  padding: 80px 0;
+  background: #0a0d18;
+  color: #fff;
+  text-align: center;
+}
+
+.ba-container {
+  display: flex;
+  justify-content: center;
+}
+
+.ba-card {
+  position: relative;
+  width: 320px;
+}
+
+.ba-card img {
+  width: 100%;
+  border-radius: 14px;
+}
+
+.ba-card .after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.ba-card:hover .after {
+  opacity: 1;
+}
+.whatsapp-btn {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  font-size: 26px;      /* КІШІРЕЙДІ */
+  z-index: 999;
+  color: #fff;
+  background: #25D366;
+  border-radius: 50%;
+  padding: 8px;         /* КІШІРЕЙДІ */
+  text-align: center;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.whatsapp-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+}
+/* ===== CONTACT SECTION STYLE ===== */
+#contact {
+  background: #0b0f1a;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.contact-subtitle {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #ccc;
+  font-family: 'Roboto Slab', serif;
+}
+
+.contact-phones {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 30px;
+}
+
+.contact-phones li {
+  font-size: 26px;              /* 👈 ҮЛКЕЙТІЛДІ */
+  font-weight: 700;
+  margin: 12px 0;
+  color: #ffd700;               /* алтын түс */
+  letter-spacing: 1px;
+  font-family: 'Playfair Display', serif;
+}
+
+.contact-address {
+  font-size: 20px;
+  color: #ddd;
+  margin-bottom: 30px;
+  font-family: 'Roboto', sans-serif;
+}
+/* ===== HERO TITLE EFFECT ===== */
+.hero-title {
+  font-size: 72px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-family: 'Playfair Display', serif;
+
+  /* ГРАДИЕНТ ТҮС */
+  background: linear-gradient(90deg, #ffd700, #ffffff, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  /* ЖАРҚЫРАУ ЭФФЕКТ */
+  text-shadow: 
+    0 0 10px rgba(255,215,0,0.6),
+    0 0 20px rgba(255,215,0,0.4),
+    0 0 40px rgba(255,215,0,0.2);
+
+  animation: glowText 3s infinite ease-in-out;
+}
+
+/* АНИМАЦИЯ */
+@keyframes glowText {
+  0% {
+    text-shadow:
+      0 0 10px rgba(255,215,0,0.6),
+      0 0 20px rgba(255,215,0,0.4);
+  }
+  50% {
+    text-shadow:
+      0 0 20px rgba(255,215,0,0.9),
+      0 0 40px rgba(255,215,0,0.6),
+      0 0 60px rgba(255,215,0,0.4);
+  }
+  100% {
+    text-shadow:
+      0 0 10px rgba(255,215,0,0.6),
+      0 0 20px rgba(255,215,0,0.4);
+  }
+}
+/* Байланыс бөліміндегі телефондар + адрес үшін бірдей стиль */
+#contact {
+    font-family: 'Playfair Display', serif !important; /* Телефондар сияқты әдемі шрифт */
+    color: #fff !important;                             /* Ақ түс */
+}
+
+#contact .contact-phones li,
+#contact p {
+    font-size: 22px !important;  /* Үлкейтілген өлшем */
+    font-weight: 500 !important; /* Жуандық */
+    margin-bottom: 8px !important;
+}
+/* Байланыс бөліміндегі карта */
+#contact #map iframe {
+    width: 100%;                  /* Толық ен */
+    height: 400px;                /* Биіктік */
+    border: 0;                    /* Шекараны алып тастау */
+    border-radius: 15px;          /* Жұмсақ бұрыштар */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3); /* Жеңіл көлеңке */
+    transition: transform 0.3s ease;
+}
+
+/* Hover эффект */
+#contact #map iframe:hover {
+    transform: scale(1.02);       /* Аздап үлкейту hover кезінде */
+}
+/* Артықшылықтар бөлімі */
+#advantages {
+    font-family: 'Playfair Display', serif; /* Премиум шрифт */
+    color: #fff;
+    text-align: center;
+    padding: 60px 20px;
+    background: #1a1a1a; /* Қара фон, премиум көрініс */
+}
+
+/* Артықшылықтар заголовок */
+#advantages .section-title {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: #ffd700; /* Алтын түсті акцент */
+}
+
+/* Карточкалар контейнер */
+#advantages .advantages-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+/* Артықшылық карточкасы */
+#advantages .adv-card {
+    background: #2a2a2a;
+    border-radius: 15px;
+    padding: 30px 20px;
+    width: 220px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Hover эффект карточкада */
+#advantages .adv-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.5);
+}
+
+/* Иконка */
+#advantages .adv-card img {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 20px;
+}
+
+/* Мәтін карточкада */
+#advantages .adv-card p {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+.whatsapp-sticky {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    z-index: 9999;
+    transition: transform 0.3s ease;
+}
+
+.whatsapp-sticky img {
+    width: 100%;
+    height: 100%;
+}
+
+/* Hover эффект */
+.whatsapp-sticky:hover {
+    transform: scale(1.1);
+}
+.whatsapp-btn {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  font-size: 26px;      /* КІШІРЕЙДІ */
+  z-index: 999;
+  color: #fff;
+  background: #25D366;
+  border-radius: 50%;
+  padding: 8px;         /* КІШІРЕЙДІ */
+  text-align: center;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.whatsapp-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+}
+/* Артықшылықтар тексті */
+#advantages, #advantages p, #advantages .adv-card p {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    color: #fff;
+}
+
+/* Қызметтердің сипаттамасы */
+#services, #services .service-card p, #services .service-card .price {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    color: #ddd;
+}
+
+/* Біздін команда */
+#team, #team .team-member h3, #team .team-member p {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    color: #fff;
+}
+
+/* Клиенттердің пікірі */
+#testimonials, #testimonials .testimonial p, #testimonials .testimonial span {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    color: #fff;
+    font-style: italic; /* Пікірлерге сәл стиль беру үшін */
+}
+/* Қызмет карточкасының бағасы */
+#services .service-card .price {
+    color: #FFD700;       /* Алтын түсі */
+    font-weight: 600;     /* Сәл қалыңдау */
+    font-size: 18px;      /* Сәл үлкендеу */
+    margin-top: 10px;
+    display: block;
+}
+/* Статистика */
+#stats {
+    background: #111;       /* Қара фон */
+    color: #fff;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+#stats .stats-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+#stats .stat {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+#stats .counter {
+    font-size: 36px;
+    color: #FFD700; /* Алтын түсті цифрлар */
+    display: block;
+    margin-bottom: 5px;
+}
+/* Testimonials Carousel */
+#testimonials {
+  background: #111;
+  color: #fff;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.testimonial-carousel {
+  position: relative;
+  max-width: 700px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.testimonial {
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transition: opacity 1s ease;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-style: italic;
+}
+
+.testimonial.active {
+  opacity: 1;
+  position: relative;
+}
+/* ===== Мобильді адаптивтік ===== */
+@media (max-width: 768px) {
+
+  /* Навигация */
+  .navbar ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Hero Section */
+  .hero-content h1 {
+    font-size: 28px; /* Телефонға сәйкес */
+  }
+
+  .hero-content button {
+    font-size: 16px;
+    padding: 10px 20px;
+  }
+
+  /* Артықшылықтар карточкалары */
+  .advantages-container,
+  .services-container,
+  .team-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .adv-card,
+  .service-card,
+  .team-member {
+    width: 90%;  /* Экранға сыйуы үшін */
+    margin-bottom: 20px;
+  }
+
+  /* Testimonials */
+  .testimonial-carousel {
+    max-width: 90%;
+  }
+
+  .testimonial {
+    font-size: 14px;
+  }
+
+  /* Статистика */
+  #stats .stat {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+
+  #stats .counter {
+    font-size: 28px;
+  }
+
+  /* Contact / Байланыс */
+  #contact ul {
+    font-size: 16px;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  #contact p, #contact h2 {
+    font-size: 16px;
+  }
+
+  #map iframe {
+    height: 300px;
+  }
+
+  /* Sticky WhatsApp батырмасы */
+  .whatsapp-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+  }
+}
+.testimonial-slider {
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+.address {
+    font-family: 'Playfair Display', serif; /* Әдемі премиум шрифт */
+    font-size: 20px; /* Үлкенірек, оқуға ыңғайлы */
+    font-weight: 500; /* Жарық стиль */
+    color: #ffffff; /* Ақ түс, қара фонға жақсы көрінеді */
+    letter-spacing: 1px; /* Сәл кеңістік қосу */
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5); /* Жарық / көлеңке эффект */
+    margin-top: 10px; /* Жоғарыдан сәл бос орын */
+}
